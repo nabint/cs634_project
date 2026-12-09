@@ -67,9 +67,6 @@ def train_and_evaluate(name: str, X: pd.DataFrame, y: pd.Series) -> list[dict]:
         pipeline = make_pipeline(make_preprocessor(train_features), model)
         pipeline.fit(train_features, train_labels)
         predictions = pipeline.predict(test_features)
-        #y_proba = model.predict_proba(test_features)[:, 1]
-        #predictions = (y_proba >= 0.5).astype(int)
-        
 
         accuracy = accuracy_score(test_labels, predictions) * 100
         precision = precision_score(test_labels, predictions, zero_division=0) * 100
