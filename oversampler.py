@@ -19,19 +19,15 @@ RANDOM_STATE = 42
 
 def load_datasets():
     credit = pd.read_csv(DATA_DIR / "creditcard.csv")
-    ros = RandomOverSampler(random_state=42)# fit predictor and target variable
-    x_credit, y_credit = ros.fit_resample(credit.drop(columns="Class"), credit["Class"].astype(int))
-    yield "Credit Card Fraud", x_credit, y_credit
+    yield "Credit Card Fraud", credit.drop(columns="Class"), credit["Class"].astype(int)
 
     bank = pd.read_csv(DATA_DIR / "bank-full.csv")
     subscribed = (bank["y"] == "yes").astype(int)
-    x_bank, y_bank = ros.fit_resample(bank.drop(columns=["y", "duration"]), subscribed)
     # Call duration is only known after the call ends.
-    yield "Bank Marketing", x_bank, y_bank
+    yield "Bank Marketing", bank.drop(columns=["y", "duration"]), subscribed
 
-    spam = pd.read_csv(DATA_DIR / "spambase.csv") 
-    x_spam, y_spam = ros.fit_resample(spam.drop(columns="spam"), spam["spam"].astype(int))
-    yield "Spambase", x_spam, y_spam
+    spam = pd.read_csv(DATA_DIR / "spambase.csv")
+    yield "Spambase", spam.drop(columns="spam"), spam["spam"].astype(int)
 
 
 def make_preprocessor(X: pd.DataFrame):
@@ -51,6 +47,7 @@ def train_and_evaluate(name: str, X: pd.DataFrame, y: pd.Series) -> list[dict]:
     train_features, test_features, train_labels, test_labels = train_test_split(
         X, y, test_size=0.20, stratify=y, random_state=RANDOM_STATE
     )
+    ros=RandomOverSampler(random_state=42)
 
     models = {
         "Logistic Regression": LogisticRegression(
@@ -66,8 +63,8 @@ def train_and_evaluate(name: str, X: pd.DataFrame, y: pd.Series) -> list[dict]:
     for model_name, model in models.items():
         pipeline = make_pipeline(make_preprocessor(train_features), model)
         pipeline.fit(train_features, train_labels)
+        train_features, train_labels=ros.fit_resample(train_features, train_labels)
         predictions = pipeline.predict(test_features)
-        
 
         accuracy = accuracy_score(test_labels, predictions) * 100
         precision = precision_score(test_labels, predictions, zero_division=0) * 100
@@ -94,10 +91,10 @@ def main():
 
     results_df = pd.DataFrame(results)
     OUTPUT_DIR.mkdir(exist_ok=True)
-    output_path = OUTPUT_DIR / "oversampler_results.csv"
+    output_path = OUTPUT_DIR / "ros_results.csv"
     results_df.to_csv(output_path, index=False)
 
-    print("\nRandom Oversampler Results:")
+    print("\nRandomOverSampler Results (80/20 stratified train/test split):")
     print(results_df.to_string(index=False))
     print(f"\nSaved: {output_path}")
 
