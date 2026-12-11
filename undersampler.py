@@ -68,6 +68,7 @@ def train_and_evaluate(name: str, X: pd.DataFrame, y: pd.Series) -> list[dict]:
         pipeline.fit(train_features, train_labels)
         predictions = pipeline.predict(test_features)
 
+
         accuracy = accuracy_score(test_labels, predictions) * 100
         precision = precision_score(test_labels, predictions, zero_division=0) * 100
         recall = recall_score(test_labels, predictions, zero_division=0) * 100
