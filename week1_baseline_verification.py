@@ -10,10 +10,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
-from imblearn.under_sampling import RandomUnderSampler
 
 DATA_DIR = Path("data")
-OUTPUT_DIR = Path("week3_results")
+OUTPUT_DIR = Path("week1_results")
 RANDOM_STATE = 42
 
 
@@ -47,7 +46,6 @@ def train_and_evaluate(name: str, X: pd.DataFrame, y: pd.Series) -> list[dict]:
     train_features, test_features, train_labels, test_labels = train_test_split(
         X, y, test_size=0.20, stratify=y, random_state=RANDOM_STATE
     )
-    rus=RandomUnderSampler(random_state=42)
 
     models = {
         "Logistic Regression": LogisticRegression(
@@ -63,7 +61,6 @@ def train_and_evaluate(name: str, X: pd.DataFrame, y: pd.Series) -> list[dict]:
     for model_name, model in models.items():
         pipeline = make_pipeline(make_preprocessor(train_features), model)
         pipeline.fit(train_features, train_labels)
-        train_features, train_labels=rus.fit_resample(train_features, train_labels)
         predictions = pipeline.predict(test_features)
 
         accuracy = accuracy_score(test_labels, predictions) * 100
@@ -91,10 +88,10 @@ def main():
 
     results_df = pd.DataFrame(results)
     OUTPUT_DIR.mkdir(exist_ok=True)
-    output_path = OUTPUT_DIR / "rus_results.csv"
+    output_path = OUTPUT_DIR / "week1_baseline_results.csv"
     results_df.to_csv(output_path, index=False)
 
-    print("\nRandomUnderSampler Results (80/20 stratified train/test split):")
+    print("\nInitial Baseline Results (80/20 stratified train/test split):")
     print(results_df.to_string(index=False))
     print(f"\nSaved: {output_path}")
 

@@ -1,0 +1,31 @@
+Dataset,Dataset Version,Algorithm,Accuracy (%),Precision (%),Recall (%),F1 (%)
+Credit Card Fraud,5% positives (balanced test),Logistic Regression,87.84,100.00,75.68,86.15
+Credit Card Fraud,5% positives (balanced test),Decision Tree,80.63,95.95,63.96,76.76
+Credit Card Fraud,5% positives (balanced test),Random Forest,88.29,100.00,76.58,86.73
+Credit Card Fraud,50% positives (balanced test),Logistic Regression,92.34,98.96,85.59,91.79
+Credit Card Fraud,50% positives (balanced test),Decision Tree,87.84,90.38,84.68,87.44
+Credit Card Fraud,50% positives (balanced test),Random Forest,92.34,98.96,85.59,91.79
+Credit Card Fraud,Difference (percentage points),Logistic Regression,-4.50,1.04,-9.91,-5.64
+Credit Card Fraud,Difference (percentage points),Decision Tree,-7.21,5.57,-20.72,-10.68
+Credit Card Fraud,Difference (percentage points),Random Forest,-4.05,1.04,-9.01,-5.06
+Credit Card Fraud,Average (percentage points),Average,-5.25,2.55,-13.21,-7.13
+Bank Marketing,5% positives (balanced test),Logistic Regression,52.63,100.00,5.26,10.00
+Bank Marketing,5% positives (balanced test),Decision Tree,56.81,78.43,18.80,30.33
+Bank Marketing,5% positives (balanced test),Random Forest,51.60,97.22,3.29,6.36
+Bank Marketing,50% positives (balanced test),Logistic Regression,69.41,72.42,62.69,67.20
+Bank Marketing,50% positives (balanced test),Decision Tree,64.10,64.62,62.31,63.44
+Bank Marketing,50% positives (balanced test),Random Forest,72.04,74.20,67.58,70.73
+Bank Marketing,Difference (percentage points),Logistic Regression,-16.78,27.58,-57.43,-57.20
+Bank Marketing,Difference (percentage points),Decision Tree,-7.29,13.81,-43.51,-33.11
+Bank Marketing,Difference (percentage points),Random Forest,-20.44,23.02,-64.29,-64.37
+Bank Marketing,Average (percentage points),Average,-14.84,21.47,-55.08,-51.56
+Spambase,5% positives (balanced test),Logistic Regression,76.15,95.73,54.74,69.66
+Spambase,5% positives (balanced test),Decision Tree,81.84,96.44,66.12,78.46
+Spambase,5% positives (balanced test),Random Forest,79.27,100.00,58.54,73.85
+Spambase,Baseline (original test mix),Logistic Regression,92.94,92.09,89.81,90.93
+Spambase,Baseline (original test mix),Decision Tree,91.10,88.28,89.26,88.77
+Spambase,Baseline (original test mix),Random Forest,94.46,94.57,91.18,92.85
+Spambase,Difference (percentage points),Logistic Regression,-16.79,3.64,-35.07,-21.27
+Spambase,Difference (percentage points),Decision Tree,-9.26,8.16,-23.14,-10.31
+Spambase,Difference (percentage points),Random Forest,-15.19,5.43,-32.64,-19.00
+Spambase,Average (percentage points),Average,-13.75,5.74,-30.28,-16.86
