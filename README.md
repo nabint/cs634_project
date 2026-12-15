@@ -4,17 +4,19 @@ For our CS 634 project, we looked at what happens when the cases we want to catc
 
 ## Getting started
 
-We kept `creditcard.csv`, `bank-full.csv`, and `spambase.csv` in the `data/` folder. Run the commands below from the project folder.
+Run `python download_data.py` to download any missing CSV files into `data/`.
 
 ```sh
 python -m pip install -r requirements.txt
 ```
 
+
+
 ## What we ran each week
 
 - **Week 1.** Run `python week1_baseline_verification.py` to see how the three models perform on the original data.
 - **Week 2.** Run `python week2_class_imbalance_experiment.py` to see what changes as the number of positive examples in training goes up. For just the 60/40 and 95/5 Spambase comparison, run `python week2_spambase_imbalance.py`.
-- **Week 3.** Run `python week3_class_weighting.py` to compare the models with and without class weighting. It saves the results used in the final report in `week4_results/`. The sampling scripts, `week3_oversampler.py` and `week3_undersampler.py`, split the data before changing the class balance in training.
+- **Week 3.** Run `python week3_class_weighting.py` to compare the models with and without class weighting. It saves the results used in the final report in `week4_results/`. The sampling scripts, `week3_oversampler.py` and `week3_undersampler.py`, split the data before changing the class balance in training. Run `python week3_sampling_comparison.py` to save the baseline, undersampling, and oversampling scores in `week3_results/week3_sampling_comparison.csv`.
 - **Week 4.** Open `class_overlap.ipynb` in Jupyter for the final class overlap and data cleaning experiments.
 
 ## Reading the Week 2 results
